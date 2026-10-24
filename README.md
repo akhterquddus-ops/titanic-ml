@@ -11,7 +11,8 @@ Competition: https://www.kaggle.com/competitions/titanic
 |---|---|---|
 | Baseline: all women survive | 0.787 | 0.76555 |
 | Random forest, max_depth=6 (title, family, cabin features) | 0.832 | 0.77751 |
-| Random forest, max_depth=5 (chosen from train-vs-CV depth curve) | 0.834 | **0.78229** |
+| Random forest, max_depth=5 (chosen from train-vs-CV depth curve) | 0.834 | 0.78229 |
+| Random forest, max_depth=5 + **GroupSurvival** feature | 0.848 | **0.80143** |
 
 ## What I learned
 
@@ -21,6 +22,7 @@ Competition: https://www.kaggle.com/competitions/titanic
 - **Cabin missingness is itself a feature** (`HasCabin`).
 - **CV is optimistic vs the leaderboard**: the forest dropped ~5.5 points on unseen data vs ~2 for the simple baseline - a sign of mild overfitting.
 - **Depth curve**: train accuracy keeps rising with tree depth (0.80 -> 0.91) while CV flattens at ~0.83 from depth 4. Picking depth 5 (gap 0.012 vs 0.034) gained +2 passengers on Kaggle. When CV scores tie, prefer the simpler model.
+- **GroupSurvival** (did another member of my family/ticket group survive? own label excluded): 73% survival when yes vs 21% when no. Tuning had plateaued; this new *information* added +8 passengers on Kaggle and crossed 0.80. Better features beat more tuning.
 
 ## Project layout
 
@@ -29,6 +31,7 @@ titanic.ipynb             # the full workflow
 submission_baseline.csv   # sex-only baseline predictions
 submission_rf.csv         # random forest (depth 6) predictions
 submission_rf_depth5.csv  # random forest (depth 5) predictions
+submission_rf_group.csv   # depth 5 + group survival (best: 0.80143)
 environment.yml           # conda environment
 titanic-data/             # Kaggle data (not committed - download it yourself)
 ```
