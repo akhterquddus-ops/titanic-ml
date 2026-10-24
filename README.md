@@ -13,6 +13,7 @@ Competition: https://www.kaggle.com/competitions/titanic
 | Random forest, max_depth=6 (title, family, cabin features) | 0.832 | 0.77751 |
 | Random forest, max_depth=5 (chosen from train-vs-CV depth curve) | 0.834 | 0.78229 |
 | Random forest, max_depth=5 + **GroupSurvival** feature | 0.848 | **0.80143** |
+| Logistic regression + GroupSurvival (smallest train-CV gap) | 0.846 | 0.78229 |
 
 ## What I learned
 
@@ -23,6 +24,7 @@ Competition: https://www.kaggle.com/competitions/titanic
 - **CV is optimistic vs the leaderboard**: the forest dropped ~5.5 points on unseen data vs ~2 for the simple baseline - a sign of mild overfitting.
 - **Depth curve**: train accuracy keeps rising with tree depth (0.80 -> 0.91) while CV flattens at ~0.83 from depth 4. Picking depth 5 (gap 0.012 vs 0.034) gained +2 passengers on Kaggle. When CV scores tie, prefer the simpler model.
 - **GroupSurvival** (did another member of my family/ticket group survive? own label excluded): 73% survival when yes vs 21% when no. Tuning had plateaued; this new *information* added +8 passengers on Kaggle and crossed 0.80. Better features beat more tuning.
+- **Model comparison**: RF, logreg, gradient boosting and a soft-voting ensemble all hit ~0.85 CV - the features are the ceiling, not the algorithm. Logreg had the smallest gap (0.006) but scored 8 passengers *worse* than the forest: the forest captures interactions (e.g. 3rd class AND female) a linear model can't. A small gap is a tiebreaker, not a guarantee.
 
 ## Project layout
 
@@ -32,6 +34,7 @@ submission_baseline.csv   # sex-only baseline predictions
 submission_rf.csv         # random forest (depth 6) predictions
 submission_rf_depth5.csv  # random forest (depth 5) predictions
 submission_rf_group.csv   # depth 5 + group survival (best: 0.80143)
+submission_logreg.csv     # logistic regression + group survival
 environment.yml           # conda environment
 titanic-data/             # Kaggle data (not committed - download it yourself)
 ```
