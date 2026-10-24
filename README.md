@@ -49,3 +49,12 @@ conda activate titanic
 # download train.csv / test.csv from the competition Data tab into titanic-data/
 jupyter lab
 ```
+
+## About the author
+
+**Muhammad Akhtar Quddus** · Energy & utilities technology professional (18+ years in CIS, AMI and smart metering) building on-premise Generative AI and ML solutions through AsaanDigital Applications.
+
+- 🧑‍💻 More projects: [github.com/akhterquddus-ops](https://github.com/akhterquddus-ops)
+- 📊 Kaggle: [kaggle.com/muhammadakhtarquddus](https://www.kaggle.com/muhammadakhtarquddus)
+- 💼 [LinkedIn](https://linkedin.com/in/akhterquddus) · Freelance: [Upwork](https://www.upwork.com/freelancers/~0181df082417b33563) · [Fiverr](https://www.fiverr.com/akhterquddusit)
+- ✉️ [akhter.quddus@gmail.com](mailto:akhter.quddus@gmail.com)
