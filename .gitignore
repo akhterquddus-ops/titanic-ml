@@ -1,0 +1,7 @@
+# Kaggle competition data - download from kaggle.com/competitions/titanic/data (not redistributed)
+titanic-data/
+*.zip
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
