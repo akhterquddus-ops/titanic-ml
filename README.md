@@ -25,6 +25,8 @@ Competition: https://www.kaggle.com/competitions/titanic
 - **Depth curve**: train accuracy keeps rising with tree depth (0.80 -> 0.91) while CV flattens at ~0.83 from depth 4. Picking depth 5 (gap 0.012 vs 0.034) gained +2 passengers on Kaggle. When CV scores tie, prefer the simpler model.
 - **GroupSurvival** (did another member of my family/ticket group survive? own label excluded): 73% survival when yes vs 21% when no. Tuning had plateaued; this new *information* added +8 passengers on Kaggle and crossed 0.80. Better features beat more tuning.
 - **Model comparison**: RF, logreg, gradient boosting and a soft-voting ensemble all hit ~0.85 CV - the features are the ceiling, not the algorithm. Logreg had the smallest gap (0.006) but scored 8 passengers *worse* than the forest: the forest captures interactions (e.g. 3rd class AND female) a linear model can't. A small gap is a tiebreaker, not a guarantee.
+- **Error analysis** (out-of-fold predictions): 135 errors, mostly missed survivors. Fixable segments are those with a hidden subgroup crossing 50% - e.g. 3rd-class women: Southampton 38% vs Cherbourg/Queenstown 65-73%, family size 5+ 0%.
+- **Negative result**: explicit interaction features for those subgroups (`F3_S`, `LargeFamily`) made CV *worse* (0.848 -> 0.844) and errors in the target segment rose (36 -> 38). The pattern was already largely carried by `GroupSurvival` and `Fare` (a shared family ticket), and the subgroups were small. Not submitted - CV said no.
 
 ## Project layout
 
