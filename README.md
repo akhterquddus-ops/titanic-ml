@@ -52,7 +52,7 @@ jupyter lab
 
 ## About the author
 
-**Muhammad Akhtar Quddus** · Energy & utilities technology professional (18+ years in CIS, AMI and smart metering) building on-premise Generative AI and ML solutions through AsaanDigital Applications.
+**Muhammad Akhtar Quddus** · Utility CIS, AMI & smart metering consultant (17+ years in power utilities) building on-premise Generative AI and ML solutions through AsaanDigital Applications.
 
 - 🧑‍💻 More projects: [github.com/akhterquddus-ops](https://github.com/akhterquddus-ops)
 - 📊 Kaggle: [kaggle.com/muhammadakhtarquddus](https://www.kaggle.com/muhammadakhtarquddus)
